@@ -1,0 +1,931 @@
+# ZAMZAM TECHNICALS – Full Premium Updated Code
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAMZAM TECHNICALS</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+transition:0.4s;
+}
+
+body.light-mode{
+background:#f5f5f5;
+color:#111;
+}
+
+/* LOADER */
+#loader{
+position:fixed;
+inset:0;
+background:#050816;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:99999;
+}
+
+.spinner{
+width:70px;
+height:70px;
+border:8px solid #333;
+border-top:8px solid #ffd700;
+border-radius:50%;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+100%{transform:rotate(360deg)}
+}
+
+/* HEADER */
+header{
+position:fixed;
+top:0;
+width:100%;
+padding:15px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,0.85);
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+
+header h1{
+color:#ffd700;
+font-size:30px;
+}
+
+nav{
+display:flex;
+align-items:center;
+gap:25px;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-size:18px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#ffd700;
+}
+
+.menu-toggle{
+display:none;
+font-size:32px;
+color:white;
+cursor:pointer;
+}
+
+#themeBtn{
+background:#ffd700;
+border:none;
+padding:10px 14px;
+border-radius:10px;
+cursor:pointer;
+font-size:18px;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+background:
+linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),
+url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2070&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+animation:bgZoom 15s infinite alternate;
+}
+
+@keyframes bgZoom{
+from{background-size:100%}
+to{background-size:110%}
+}
+
+.hero h2{
+font-size:70px;
+color:#ffd700;
+margin-bottom:20px;
+animation:fadeUp 1.2s ease;
+}
+
+.hero p{
+font-size:24px;
+line-height:1.7;
+animation:fadeUp 1.5s ease;
+}
+
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(40px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.btns{
+margin-top:35px;
+}
+
+.btn{
+display:inline-block;
+padding:15px 30px;
+border-radius:12px;
+text-decoration:none;
+margin:10px;
+font-size:18px;
+font-weight:bold;
+transition:0.3s;
+}
+
+.whatsapp{
+background:#25D366;
+color:white;
+}
+
+.services-btn{
+border:2px solid #ffd700;
+color:#ffd700;
+}
+
+.btn:hover{
+transform:scale(1.08);
+}
+
+section{
+padding:100px 8%;
+}
+
+.title{
+text-align:center;
+font-size:50px;
+margin-bottom:50px;
+color:#ffd700;
+}
+
+/* SERVICES */
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.card{
+position:relative;
+height:350px;
+border-radius:20px;
+overflow:hidden;
+transform-style:preserve-3d;
+transition:transform 0.8s;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+.card:hover{
+transform:rotateY(180deg) scale(1.03);
+}
+
+.card-front,
+.card-back{
+position:absolute;
+width:100%;
+height:100%;
+backface-visibility:hidden;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:30px;
+text-align:center;
+border-radius:20px;
+}
+
+.card-front{
+background-size:cover;
+background-position:center;
+}
+
+.card-front::before{
+content:'';
+position:absolute;
+inset:0;
+background:rgba(0,0,0,0.6);
+}
+
+.card-front h3,
+.card-front span{
+position:relative;
+z-index:2;
+}
+
+.card-back{
+background:#111827;
+transform:rotateY(180deg);
+}
+
+.card span{
+font-size:60px;
+}
+
+.card h3{
+font-size:28px;
+margin:20px 0;
+color:#ffd700;
+}
+
+/* ABOUT */
+.about{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:40px;
+align-items:center;
+}
+
+.about img{
+width:100%;
+border-radius:20px;
+border:4px solid #ffd700;
+}
+
+.about-text h3{
+font-size:45px;
+margin-bottom:20px;
+color:#ffd700;
+}
+
+.about-text p{
+font-size:20px;
+line-height:1.8;
+color:#ddd;
+}
+
+/* PROFESSIONAL SECTION */
+.professional-section{
+background:#111827;
+padding:50px 30px;
+border-radius:20px;
+margin-bottom:40px;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+.professional-section h3{
+font-size:35px;
+color:#ffd700;
+margin-bottom:25px;
+text-align:center;
+}
+
+.professional-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+margin-bottom:30px;
+}
+
+.prof-item{
+text-align:center;
+padding:20px;
+border-left:4px solid #ffd700;
+}
+
+.prof-item .number{
+font-size:48px;
+color:#ffd700;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.prof-item .label{
+font-size:18px;
+color:#ddd;
+font-weight:bold;
+}
+
+.about-description{
+font-size:18px;
+line-height:1.8;
+color:#ddd;
+text-align:center;
+margin-top:30px;
+}
+
+/* CONTACT */
+.contact-box{
+max-width:700px;
+margin:auto;
+background:#111827;
+padding:50px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+.contact-box h4{
+font-size:35px;
+color:#ffd700;
+margin-bottom:15px;
+}
+
+.contact-box p{
+font-size:24px;
+margin-bottom:20px;
+}
+
+/* CONTACT INFO */
+.contact-info{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+margin-top:50px;
+}
+
+.contact-item{
+background:#111827;
+padding:40px 30px;
+border-radius:15px;
+border-left:5px solid #ffd700;
+text-align:center;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+transition:0.3s;
+}
+
+.contact-item:hover{
+transform:translateY(-10px);
+box-shadow:0 10px 30px rgba(255,215,0,0.3);
+}
+
+.contact-item .icon{
+font-size:48px;
+margin-bottom:15px;
+}
+
+.contact-item h4{
+font-size:24px;
+color:#ffd700;
+margin-bottom:10px;
+}
+
+.contact-item p{
+font-size:18px;
+color:#ddd;
+margin:5px 0;
+}
+
+.contact-item a{
+color:#ffd700;
+text-decoration:none;
+font-weight:bold;
+transition:0.3s;
+}
+
+.contact-item a:hover{
+text-decoration:underline;
+}
+
+
+/* TESTIMONIALS */
+.testimonials{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+}
+
+.testimonial-card{
+background:#111827;
+padding:30px;
+border-radius:15px;
+border-left:5px solid #ffd700;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+transition:0.3s;
+}
+
+.testimonial-card:hover{
+transform:translateY(-10px);
+box-shadow:0 10px 30px rgba(255,215,0,0.3);
+}
+
+.testimonial-card p{
+font-size:16px;
+line-height:1.7;
+color:#ddd;
+margin-bottom:20px;
+font-style:italic;
+}
+
+.testimonial-card .stars{
+color:#ffd700;
+font-size:18px;
+margin-bottom:15px;
+}
+
+.testimonial-card .name{
+color:#ffd700;
+font-weight:bold;
+font-size:18px;
+}
+
+.testimonial-card .role{
+color:#999;
+font-size:14px;
+}
+
+/* LOCATION INFO */
+.location-info{
+text-align:center;
+margin-bottom:40px;
+padding:20px;
+background:#111827;
+border-radius:15px;
+border-left:5px solid #ffd700;
+box-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+
+.location-info .address{
+font-size:20px;
+color:#ffd700;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.location-info .location-detail{
+font-size:18px;
+color:#ddd;
+line-height:1.6;
+}
+
+/* MAP */
+.map-box{
+overflow:hidden;
+border-radius:20px;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+/* FOOTER */
+footer{
+background:black;
+padding:25px;
+text-align:center;
+color:#aaa;
+font-size:18px;
+}
+
+/* FLOAT BUTTONS */
+.floating-btn,
+.call-btn{
+position:fixed;
+width:60px;
+height:60px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:28px;
+text-decoration:none;
+color:white;
+z-index:1000;
+box-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+
+.btn1{
+right:20px;
+bottom:20px;
+background:#25D366;
+}
+
+.btn2{
+right:20px;
+bottom:95px;
+background:#128C7E;
+}
+
+.call-btn{
+left:20px;
+bottom:20px;
+background:red;
+}
+
+.btn3{
+right:20px;
+bottom:170px;
+background:#FF6B6B;
+}
+
+/* PHONE BADGE */
+.phone-badge{
+position:fixed;
+right:100px;
+bottom:20px;
+background:rgba(255,107,107,0.9);
+color:white;
+padding:15px 20px;
+border-radius:10px;
+font-size:16px;
+font-weight:bold;
+box-shadow:0 0 15px rgba(0,0,0,0.5);
+z-index:1000;
+white-space:nowrap;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+.menu-toggle{
+display:block;
+}
+
+nav{
+position:absolute;
+right:-100%;
+top:80px;
+background:#111827;
+flex-direction:column;
+padding:30px;
+width:250px;
+transition:0.4s;
+}
+
+nav.active{
+right:0;
+}
+
+.hero h2{
+font-size:42px;
+}
+
+.hero p{
+font-size:18px;
+}
+
+.title{
+font-size:38px;
+}
+
+.about-text h3{
+font-size:34px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+<div class="spinner"></div>
+</div>
+
+<header>
+<h1>ZAMZAM TECHNICALS</h1>
+
+<div class="menu-toggle" id="menu-toggle">
+<i class="fa-solid fa-bars"></i>
+</div>
+
+<nav id="nav-menu">
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#feedback">Feedback</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+<button id="themeBtn">🌙</button>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<h2>ZAMZAM TECHNICALS</h2>
+
+<p>
+AC Repairing • Solar Panel Fitting • Electrician Services • Flooring • House Coloring • IT Services
+</p>
+
+<div class="btns">
+<a class="btn whatsapp" target="_blank" href="https://api.whatsapp.com/send?phone=923333211282">
+WhatsApp
+</a>
+
+<a class="btn whatsapp" target="_blank" href="https://api.whatsapp.com/send?phone=923067628608">
+WhatsApp
+</a>
+
+<a class="btn services-btn" href="#services">
+Explore Services
+</a>
+</div>
+</div>
+</section>
+
+</section>
+
+<!-- SERVICES SECTION -->
+<section id="services">
+<h2 class="title">Our Services</h2>
+<div class="services">
+
+<div class="card">
+<div class="card-front">
+<h3>AC Repairing</h3>
+<span>❄️</span>
+</div>
+<div class="card-back">
+<p>Professional AC repair and maintenance services. Quick fixes, reliable service, and affordable rates for all types of air conditioning units.</p>
+</div>
+</div>
+
+<div class="card">
+<div class="card-front" style="background-image: url('https://images.unsplash.com/photo-1578500494198-246f612d03b3?q=80&w=2070&auto=format&fit=crop');">
+<h3>Flooring</h3>
+<span>🏠</span>
+</div>
+<div class="card-back">
+<p>Premium flooring installation services including tiles, wood, and marble. Expert craftsmanship with attention to detail and quality materials.</p>
+</div>
+</div>
+
+<div class="card">
+<div class="card-front" style="background-image: url('https://images.unsplash.com/photo-1564759485346-289738f0d1f4?q=80&w=2070&auto=format&fit=crop');">
+<h3>House Coloring</h3>
+<span>🎨</span>
+</div>
+<div class="card-back">
+<p>Professional house painting and interior coloring. We use high-quality paints and ensure perfect finishes with excellent color selection guidance.</p>
+</div>
+</div>
+
+<div class="card">
+<div class="card-front" style="background-image: url('https://images.unsplash.com/photo-1621905167918-48416bd8575a?q=80&w=2070&auto=format&fit=crop');">
+<h3>Electrical Services</h3>
+<span>⚡</span>
+</div>
+<div class="card-back">
+<p>Complete electrical solutions including wiring, installations, and repairs. Licensed electricians ensuring safety and reliability for your home or business.</p>
+</div>
+</div>
+
+<div class="card">
+<div class="card-front" style="background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2070&auto=format&fit=crop');">
+<h3>IT Services</h3>
+<span>💻</span>
+</div>
+<div class="card-back">
+<p>Professional IT support and technical solutions. We handle computer repairs, network setup, software installations, and technical consultations.</p>
+</div>
+</div>
+
+<div class="card">
+<div class="card-front" style="background-image: url('https://images.unsplash.com/photo-1509391366360-2e938286db4c?q=80&w=2070&auto=format&fit=crop');">
+<h3>Solar Panel Fitting</h3>
+<span>☀️</span>
+</div>
+<div class="card-back">
+<p>Expert solar panel installation for sustainable energy solutions. Complete setup including consultation, installation, and maintenance support.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+<h2 class="title">About ZAMZAM TECHNICALS</h2>
+
+<div class="professional-section">
+<h3>Why Choose Us?</h3>
+
+<div class="professional-grid">
+<div class="prof-item">
+<div class="number">10+</div>
+<div class="label">Years Experience</div>
+</div>
+
+<div class="prof-item">
+<div class="number">5000+</div>
+<div class="label">Happy Customers</div>
+</div>
+
+<div class="prof-item">
+<div class="number">100%</div>
+<div class="label">Satisfied Clients</div>
+</div>
+
+<div class="prof-item">
+<div class="number">24/7</div>
+<div class="label">Customer Support</div>
+</div>
+</div>
+
+<div class="about-description">
+<p><strong>ZAMZAM TECHNICALS</strong> is a leading service provider in Karachi dedicated to delivering exceptional quality and professionalism. Our highly trained team of experts specializes in AC repair, solar panel installation, electrical services, flooring, house painting, and IT solutions.</p>
+
+<p style="margin-top:20px;">We pride ourselves on:</p>
+
+<ul style="text-align:left; display:inline-block; margin-top:15px;">
+<li style="margin:10px 0;">✅ Licensed and certified professionals</li>
+<li style="margin:10px 0;">✅ High-quality materials and workmanship</li>
+<li style="margin:10px 0;">✅ Affordable and transparent pricing</li>
+<li style="margin:10px 0;">✅ Timely project completion</li>
+<li style="margin:10px 0;">✅ Excellent after-sales service</li>
+<li style="margin:10px 0;">✅ Customer satisfaction guaranteed</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- TESTIMONIALS SECTION -->
+<section id="feedback">
+<h2 class="title">Customer Feedback</h2>
+<div class="testimonials">
+
+<div class="testimonial-card">
+<div class="stars">⭐⭐⭐⭐⭐</div>
+<p>"Excellent AC repair service! The technician was professional and fixed my AC in just one hour. Highly recommended!"</p>
+<div class="name">Ahmad Hassan</div>
+<div class="role">Residential Customer</div>
+</div>
+
+<div class="testimonial-card">
+<div class="stars">⭐⭐⭐⭐⭐</div>
+<p>"Solar panel installation was smooth and efficient. The team was knowledgeable and the quality is outstanding. Great service!"</p>
+<div class="name">Fatima Khan</div>
+<div class="role">Solar Panel Customer</div>
+</div>
+
+<div class="testimonial-card">
+<div class="stars">⭐⭐⭐⭐⭐</div>
+<p>"Professional electrician services. They completed the wiring work perfectly and on time. Very trustworthy and affordable!"</p>
+<div class="name">Ali Raza</div>
+<div class="role">Electrical Customer</div>
+</div>
+
+<div class="testimonial-card">
+<div class="stars">⭐⭐⭐⭐⭐</div>
+<p>"Amazing house flooring work! The quality is premium and they cleaned everything perfectly after completion. Loved it!"</p>
+<div class="name">Ayesha Ahmed</div>
+<div class="role">Flooring Customer</div>
+</div>
+
+<div class="testimonial-card">
+<div class="stars">⭐⭐⭐⭐⭐</div>
+<p>"House painting service was exceptional! The colors are vibrant and the finish is smooth. Worth every penny!"</p>
+<div class="name">Muhammad Saleem</div>
+<div class="role">Painting Customer</div>
+</div>
+
+<div class="testimonial-card">
+<div class="stars">⭐⭐⭐⭐⭐</div>
+<p>"IT services support was incredibly fast and helpful. They resolved all my issues professionally. Will definitely hire again!"</p>
+<div class="name">Hira Malik</div>
+<div class="role">IT Services Customer</div>
+</div>
+
+</div>
+</section>
+
+<!-- MAP SECTION -->
+<section id="contact">
+<h2 class="title">Contact Information</h2>
+
+<div class="contact-info">
+
+<div class="contact-item">
+<div class="icon">📞</div>
+<h4>Contact Persons</h4>
+<p><strong>Aman Ullah</strong><br><a href="tel:+923333211282">0333-3211282</a></p>
+<p><strong>Khalid</strong><br><a href="tel:+923067628608">0306-7628608</a></p>
+</div>
+
+<div class="contact-item">
+<div class="icon">📍</div>
+<h4>Address</h4>
+<p>Hussain Hazara Goth</p>
+<p>Gulshan-e-Iqbal, Block 11</p>
+<p>Karachi, Pakistan</p>
+</div>
+
+<div class="contact-item">
+<div class="icon">💬</div>
+<h4>WhatsApp</h4>
+<p><a href="https://api.whatsapp.com/send?phone=923333211282" target="_blank">+92 333 3211282</a></p>
+<p><a href="https://api.whatsapp.com/send?phone=923067628608" target="_blank">+92 306 7628608</a></p>
+</div>
+
+<div class="contact-item">
+<div class="icon">⏰</div>
+<h4>Working Hours</h4>
+<p>Monday - Saturday</p>
+<p>9:00 AM - 10:00 PM</p>
+<p>Sunday: 10:00 AM - 8:00 PM</p>
+</div>
+
+</div>
+</section>
+
+<!-- MAP SECTION -->
+<section id="map">
+<h2 class="title">Our Location</h2>
+<div class="location-info">
+<div class="address">📍 ZAMZAM TECHNICALS</div>
+<div class="location-detail">
+Hussain Hazara Goth<br>
+Gulshan-e-Iqbal, Block 11<br>
+Karachi, Pakistan
+</div>
+</div>
+<div class="map-box">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3620.3469999999998!2d67.2286!3d24.8566!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33d5a00000001%3A0x5f0b00000000001!2sGulshan-e-Iqbal%2C%20Karachi!5e0!3m2!1sen!2spk" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+</div>
+</section>
+
+<footer>
+<p>© 2026 ZAMZAM TECHNICALS | All Rights Reserved</p>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<a class="floating-btn btn1" target="_blank" href="https://api.whatsapp.com/send?phone=923333211282">
+<i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<a class="floating-btn btn2" target="_blank" href="https://api.whatsapp.com/send?phone=923067628608">
+<i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<a class="call-btn" href="tel:+923333211282">
+<i class="fa-solid fa-phone"></i>
+</a>
+
+<a class="floating-btn btn3" href="https://api.whatsapp.com/send?phone=923333211282&text=I%20want%20to%20file%20a%20complaint" target="_blank">
+<i class="fa-solid fa-exclamation"></i>
+</a>
+
+<div class="phone-badge">📱 0333-3211282</div>
+
+<script>
+
+// LOADER
+window.addEventListener('load',()=>{
+document.getElementById('loader').style.display='none';
+});
+
+// MOBILE MENU
+const menuToggle=document.getElementById('menu-toggle');
+const navMenu=document.getElementById('nav-menu');
+
+menuToggle.addEventListener('click',()=>{
+navMenu.classList.toggle('active');
+});
+
+// DARK MODE
+const themeBtn=document.getElementById('themeBtn');
+
+themeBtn.addEventListener('click',()=>{
+document.body.classList.toggle('light-mode');
+});
+
+// SCROLL ANIMATION
+const cards=document.querySelectorAll('.card');
+
+window.addEventListener('scroll',()=>{
+cards.forEach(card=>{
+const top=card.getBoundingClientRect().top;
+
+if(top < window.innerHeight - 100){
+card.style.opacity='1';
+card.style.transform='translateY(0px)';
+}
+});
+});
+
+cards.forEach(card=>{
+card.style.opacity='0';
+card.style.transform='translateY(50px)';
+card.style.transition='1s';
+});
+
+</script>
+
+</body>
+</html>
+```
